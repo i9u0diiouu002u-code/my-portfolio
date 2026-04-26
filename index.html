@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>Tasdly App | محمد حسن منصور</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600&display=swap');
+        body { font-family: 'Cairo', sans-serif; }
+    </style>
+</head>
+<body class="bg-slate-950 text-white min-h-screen p-8">
+    <div class="max-w-xl mx-auto">
+        <a href="../index.html" class="text-sky-400 mb-8 block">← رجوع للبروتفوليو</a>
+        <h1 class="text-4xl font-bold mb-6">Tasdly App</h1>
+        <p class="text-slate-400 mb-8">تطبيق مهام To-Do بـ JavaScript + LocalStorage</p>
+        
+        <div class="bg-slate-900 p-6 rounded-lg">
+            <div class="flex gap-2 mb-4">
+                <input id="taskInput" type="text" placeholder="أضف مهمة جديدة..." class="flex-1 bg-slate-800 p-3 rounded-lg">
+                <button onclick="addTask()" class="bg-sky-500 px-6 rounded-lg">إضافة</button>
+            </div>
+            <ul id="taskList" class="space-y-2"></ul>
+        </div>
+    </div>
+    
+    <script>
+        const taskInput = document.getElementById('taskInput');
+        const taskList = document.getElementById('taskList');
+        let tasks = JSON.parse(localStorage.getItem('tasks')) || [];
+        
+        function renderTasks() {
+            taskList.innerHTML = tasks.map((task, i) => `
+                <li class="bg-slate-800 p-3 rounded flex justify-between">
+                    <span>${task}</span>
+                    <button onclick="deleteTask(${i})" class="text-red-400">حذف</button>
+                </li>
+            `).join('');
+        }
+        
+        function addTask() {
+            if(taskInput.value.trim()) {
+                tasks.push(taskInput.value);
+                localStorage.setItem('tasks', JSON.stringify(tasks));
+                taskInput.value = '';
+                renderTasks();
+            }
+        }
+        
+        function deleteTask(i) {
+            tasks.splice(i, 1);
+            localStorage.setItem('tasks', JSON.stringify(tasks));
+            renderTasks();
+        }
+        
+        renderTasks();
+    </script>
+</body>
+</html>
